@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" fill="none">
+  <defs>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientTransform="translate(512 470) rotate(90) scale(380)">
+      <stop offset="0" stop-color="#6ad7ff" stop-opacity="0.34"/>
+      <stop offset="0.55" stop-color="#4d78ff" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#08111c" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ice" x1="410" y1="250" x2="710" y2="740" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#f6ffff"/>
+      <stop offset="0.42" stop-color="#d6efff"/>
+      <stop offset="0.78" stop-color="#90b5ff"/>
+      <stop offset="1" stop-color="#dff7ff"/>
+    </linearGradient>
+    <filter id="softGlow" x="240" y="120" width="560" height="700" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="34" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <rect width="1024" height="1024" rx="220" fill="#08111c"/>
+  <rect x="96" y="96" width="832" height="832" rx="150" fill="#10192b"/>
+  <rect x="96" y="96" width="832" height="832" rx="150" stroke="rgba(198,230,255,0.12)" stroke-width="2"/>
+  <circle cx="512" cy="480" r="360" fill="url(#glow)"/>
+  <g opacity="0.18" stroke="#cde6ff" stroke-width="3">
+    <path d="M160 260h54m0 0-30-18m30 18-30 18"/>
+    <path d="M190 595h54m0 0-30-18m30 18-30 18"/>
+    <path d="M805 175l26 40-46-10"/>
+    <path d="M835 810l-36 0 28 18"/>
+  </g>
+  <g filter="url(#softGlow)">
+    <path d="M382 268h174l-80 68H382v404h278v68H430V302l-48-34Z" fill="url(#ice)"/>
+    <path d="M512 274c98 0 178 80 178 178v120c0 98-80 178-178 178" stroke="#91b2ff" stroke-width="26" stroke-linecap="round" opacity="0.92"/>
+    <path d="M438 294V748" stroke="#ffffff" stroke-width="34" stroke-linecap="round"/>
+    <path d="M438 742h244" stroke="#ffffff" stroke-width="34" stroke-linecap="round"/>
+  </g>
+</svg>
