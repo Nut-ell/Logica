@@ -9,6 +9,9 @@ lerna-debug.log*
 
 node_modules
 dist
+!dist/logica-debug.apk
+cert.pem
+key.pem
 dist-ssr
 *.local
 
