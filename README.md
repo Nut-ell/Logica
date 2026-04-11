@@ -2,6 +2,11 @@
 
 An interactive logic learning app for studying propositional and predicate logic — bilingual (English / Japanese), available as a PWA and Android app.
 
+
+
+<img width="623" height="789" alt="image" src="https://github.com/user-attachments/assets/76610759-962e-4871-90f8-58689169e0b2" />
+
+
 ## What it does
 
 Logica walks you through 10 skill levels of formal logic, from basic truth values up to advanced argument validity proofs. Each level has:
@@ -10,6 +15,10 @@ Logica walks you through 10 skill levels of formal logic, from basic truth value
 - **Visual Lab** — interactive diagrams and trainers tailored to the level's concept
 - **Mistake review** — revisit questions you got wrong
 - **Progress persistence** — level saved automatically in the browser
+
+  <img width="1897" height="890" alt="image" src="https://github.com/user-attachments/assets/76c90033-609a-4bec-acdf-04068e992628" />
+  <img width="1101" height="894" alt="image" src="https://github.com/user-attachments/assets/8cacd781-2777-4d84-a0f4-e105b33e258d" />
+
 
 ## Levels
 
