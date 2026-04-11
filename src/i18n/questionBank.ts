@@ -1926,7 +1926,7 @@ export const questionBank: BilingualQuestion[] = [
     },
   },
 
-  /* ── Slot 10 · Exam Truth-Table Proofs (Keio-style) ───── */
+  /* ── Slot 10 · Exam Truth-Table Proofs ───── */
   {
     slot: 10,
     minLevel: 10,

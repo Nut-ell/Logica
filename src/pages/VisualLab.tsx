@@ -1,8 +1,10 @@
 import React, { useState } from 'react';
+import { Menu, X } from 'lucide-react';
 import { useLocation } from 'react-router-dom';
 import { useLanguage } from '../i18n/LanguageContext';
 import type { Lang } from '../i18n/translations';
 import { recordMistake } from '../store/mistakeStore';
+import useCompactLayout from '../hooks/useCompactLayout';
 
 type BoolVal = 0 | 1;
 type CondFormKey = 'original' | 'converse' | 'inverse' | 'contrapositive';
@@ -757,7 +759,7 @@ const NegQuantPanel: React.FC<NegQuantPanelProps> = ({ nq }) => (
   </div>
 );
 
-const KeioTruthTableTrainer: React.FC<{ lang: Lang }> = ({ lang }) => {
+const AdvancedTruthTableTrainer: React.FC<{ lang: Lang }> = ({ lang }) => {
   const copy = trainerCopy(lang);
   const [selectedColumns, setSelectedColumns] = useState<TrainerFormulaKey[]>(TRAINER_PRESET);
   const [baseAnswers, setBaseAnswers] = useState<Record<'A' | 'B' | 'C', TrainerCellValue[]>>({
@@ -1167,14 +1169,19 @@ const clampTopicIndex = (value: number, max: number): number => Math.max(0, Math
 const VisualLab: React.FC = () => {
   const location = useLocation();
   const { lang, t } = useLanguage();
+  const isCompactLayout = useCompactLayout();
   const vl = t.visualLab;
   const incomingTopicIndex = (location.state as { initialTopicIndex?: number } | null)?.initialTopicIndex;
   const [activeIdx, setActiveIdx] = useState(() =>
     clampTopicIndex(typeof incomingTopicIndex === 'number' ? incomingTopicIndex : 0, vl.topics.length)
   );
+  const [navOpen, setNavOpen] = useState(false);
   const navLabels = lang === 'ja'
     ? { connectives: '結合子', reasoning: '推論' }
     : { connectives: 'Connectives', reasoning: 'Reasoning' };
+  const mobileCopy = lang === 'ja'
+    ? { openMenu: 'トピック一覧を開く', closeMenu: 'トピック一覧を閉じる' }
+    : { openMenu: 'Open topic list', closeMenu: 'Close topic list' };
 
   const topicContents: React.ReactNode[] = [
     <>
@@ -1234,7 +1241,7 @@ const VisualLab: React.FC = () => {
       {vl.topics[9].conceptNote && <div className="concept-note"><strong>{vl.topics[9].conceptNoteTitle}</strong> {vl.topics[9].conceptNote}</div>}
     </>,
     <>
-      <KeioTruthTableTrainer lang={lang} />
+      <AdvancedTruthTableTrainer lang={lang} />
       {vl.topics[10].conceptNote && <div className="concept-note"><strong>{vl.topics[10].conceptNoteTitle}</strong> {vl.topics[10].conceptNote}</div>}
     </>,
   ];
@@ -1247,21 +1254,66 @@ const VisualLab: React.FC = () => {
     setActiveIdx(clampTopicIndex(incomingTopicIndex, vl.topics.length));
   }, [incomingTopicIndex, vl.topics.length]);
 
+  React.useEffect(() => {
+    if (!isCompactLayout) {
+      setNavOpen(false);
+    }
+  }, [isCompactLayout]);
+
   const topic = vl.topics[activeIdx];
+  const handleSelectTopic = (index: number) => {
+    setActiveIdx(index);
+    if (isCompactLayout) {
+      setNavOpen(false);
+    }
+  };
 
   return (
-    <div className="visual-lab-page">
+    <div className={`visual-lab-page ${isCompactLayout ? 'visual-lab-page--compact' : ''}`}>
       <div className="lab-header">
         <h1 className="lab-title">{vl.title}</h1>
         <p className="lab-subtitle">{vl.subtitle}</p>
       </div>
 
-      <div className="lab-layout">
-        <aside className="lab-nav">
+      {isCompactLayout && (
+        <div className="lab-mobile-toolbar">
+          <button
+            className="lab-mobile-menu-btn"
+            onClick={() => setNavOpen(true)}
+            aria-label={mobileCopy.openMenu}
+          >
+            <Menu size={18} />
+          </button>
+          <span className="lab-mobile-current">{topic.label}</span>
+        </div>
+      )}
+
+      {isCompactLayout && navOpen && (
+        <button
+          className="lab-drawer-scrim"
+          onClick={() => setNavOpen(false)}
+          aria-label={mobileCopy.closeMenu}
+        />
+      )}
+
+      <div className={`lab-layout ${isCompactLayout ? 'lab-layout--compact' : ''}`}>
+        <aside className={`lab-nav ${isCompactLayout ? 'lab-nav--drawer' : ''} ${navOpen ? 'lab-nav--open' : ''}`}>
+          {isCompactLayout && (
+            <div className="lab-nav-drawer-head">
+              <span className="lab-nav-drawer-title">{vl.title}</span>
+              <button
+                className="lab-nav-close-btn"
+                onClick={() => setNavOpen(false)}
+                aria-label={mobileCopy.closeMenu}
+              >
+                <X size={18} />
+              </button>
+            </div>
+          )}
           <div className="lab-nav-group">
             <span className="lab-nav-group-label">{navLabels.connectives}</span>
             {vl.topics.slice(0, 6).map((tp, i) => (
-              <button key={i} className={`lab-nav-item ${i === activeIdx ? 'lab-nav-item--active' : ''}`} onClick={() => setActiveIdx(i)}>
+              <button key={i} className={`lab-nav-item ${i === activeIdx ? 'lab-nav-item--active' : ''}`} onClick={() => handleSelectTopic(i)}>
                 {tp.label}
               </button>
             ))}
@@ -1269,7 +1321,7 @@ const VisualLab: React.FC = () => {
           <div className="lab-nav-group">
             <span className="lab-nav-group-label">{navLabels.reasoning}</span>
             {vl.topics.slice(6).map((tp, i) => (
-              <button key={i + 6} className={`lab-nav-item ${i + 6 === activeIdx ? 'lab-nav-item--active' : ''}`} onClick={() => setActiveIdx(i + 6)}>
+              <button key={i + 6} className={`lab-nav-item ${i + 6 === activeIdx ? 'lab-nav-item--active' : ''}`} onClick={() => handleSelectTopic(i + 6)}>
                 {tp.label}
               </button>
             ))}

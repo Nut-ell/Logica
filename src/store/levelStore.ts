@@ -107,11 +107,11 @@ export const LEVELS: LevelDef[] = [
   },
   {
     level: 10,
-    nameEn: 'Exam Ready',
-    nameJa: '試験対策',
-    taglineEn: 'Keio-style 8-row truth-table proof practice with two premises and a tested conclusion.',
-    taglineJa: '二つの前提と結論候補を8行真理値表で検証する、慶応スタイルの試験対策。',
-    conceptsEn: ['8-row truth tables', 'Two-premise proof checks', 'Exam-style argument validity'],
-    conceptsJa: ['8行の真理値表', '二前提の証明検証', '試験型の論証妥当性'],
+    nameEn: 'Advanced Proofs',
+    nameJa: '発展問題',
+    taglineEn: 'Advanced 8-row truth-table proof practice with two premises and a tested conclusion.',
+    taglineJa: '二つの前提と結論候補を8行真理値表で検証する、発展的な論理問題の対策。',
+    conceptsEn: ['8-row truth tables', 'Two-premise proof checks', 'Advanced argument validity'],
+    conceptsJa: ['8行の真理値表', '二前提の証明検証', '発展的な論証妥当性'],
   },
 ];

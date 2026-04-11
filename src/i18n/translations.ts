@@ -180,7 +180,7 @@ export const translations: Record<Lang, LangStrings> = {
         topicAreas: 'Topic Areas',
       },
       topicsHeading: "What you'll learn",
-      topicsSubtitle: 'Six topic areas across 10 skill levels, from truth values to Keio-style exam reasoning.',
+      topicsSubtitle: 'Six topic areas across 10 skill levels, from truth values to advanced argument reasoning.',
       topics: [
         {
           title: 'Propositions & Truth Values',
